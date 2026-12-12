@@ -1,7 +1,7 @@
 #define MyAppName "Alex AI"
 #define MyAppVersion "1.0.0"
 #define MyAppPublisher "Alex AI"
-#define MyAppURL "https://alex-ai-assistant.vercel.app"
+#define MyAppURL "https://alex-command.vercel.app"
 #define MyAppExeName "AlexAI.exe"
 #define MyReleaseURL "https://github.com/MeerTech0/Alex-Assistant/releases/latest"
 
