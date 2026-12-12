@@ -111,7 +111,9 @@ https://github.com/MeerTech0/Alex-Assistant/releases/latest/download/AlexAI-Setu
 
 ## Website (`website/`)
 
-Vanilla HTML/CSS/JS built with Vite; no trackers, external fonts or runtime CDN dependencies.
+Vanilla HTML/CSS/JS built with Vite; no trackers, external font requests or runtime CDN dependencies. The visual system is a custom coded adaptation of the free [Undertone Framer template](https://www.framer.com/marketplace/templates/undertone/) by Jitu Raut, with original Alex AI content, illustrations and interactions—not a Framer runtime or hosted embed.
+
+Pages: Home (`/`), Features (`/features`), Security (`/security`), Download (`/download`), Privacy (`/privacy`), Terms (`/terms`) and a custom `404.html`. Shared navigation/footer, sound-field canvases, command demos, use-case tabs, comparison slider and credential-flow tabs live in `app.js`. Hanken Grotesk, Instrument Serif and JetBrains Mono are self-hosted with their OFL licenses under `public/fonts/`.
 
 ```bash
 cd website
@@ -120,7 +122,7 @@ npm run dev
 npm run build
 ```
 
-`website/public/release.json` controls the download URL, file size and SHA-256 displayed on the site. `vercel.json` adds clean URLs and strict CSP/security headers.
+`website/public/release.json` controls the download URL, file size and SHA-256 displayed on the site. `vercel.json` adds clean URLs, immutable asset caching and strict CSP/security headers. `robots.txt`, `sitemap.xml` and a matching 1200×630 social card are included for production SEO/sharing.
 
 ## Security note for the project owner
 

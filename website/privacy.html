@@ -2,45 +2,41 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#0b0909" /><meta name="description" content="Plain-English privacy policy for the Alex AI Windows app and website." />
-  <title>Privacy — Alex AI</title><link rel="icon" type="image/svg+xml" href="/favicon.svg" /><link rel="stylesheet" href="/styles.css" /><script type="module" src="/app.js"></script>
+  <meta name="theme-color" content="#06142d" /><meta name="description" content="Plain-English privacy policy for the Alex AI Windows app, voice features, Groq API key and website." />
+  <meta property="og:type" content="website" /><meta property="og:title" content="Privacy — Alex AI" /><meta property="og:url" content="https://alex-command.vercel.app/privacy" /><meta property="og:image" content="https://alex-command.vercel.app/og-image.png" />
+  <link rel="canonical" href="https://alex-command.vercel.app/privacy" /><link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="preload" href="/fonts/hanken-grotesk.woff2" as="font" type="font/woff2" crossorigin /><link rel="stylesheet" href="/styles.css" /><script type="module" src="/app.js"></script>
+  <title>Privacy — Alex AI</title>
 </head>
-<body>
-  <header class="site-header scrolled"><nav class="nav container" aria-label="Legal navigation"><a class="brand" href="/"><span class="brand-mark" aria-hidden="true"><span></span></span><span class="brand-word">ALEX<span>/ AI</span></span></a><a class="button button-small button-ghost" href="/#download">← Back to Alex</a></nav></header>
-  <main class="legal-main"><div class="container legal-wrap">
-    <span class="kicker">PLAIN-ENGLISH POLICY</span><h1>Privacy, without<br /><em>the fine-print fog.</em></h1>
-    <p class="legal-updated">LAST UPDATED: DECEMBER 12, 2026 · APPLIES TO ALEX AI v1.0.0</p>
-    <p class="legal-intro">Alex is designed as a local-first Windows application. It has no Alex account system, advertising SDK, analytics script or Alex-operated chat database. Some features you choose to use connect directly to third-party providers, explained clearly below.</p>
-
-    <section><h2>1. Information stored on your PC</h2><p>Alex stores its per-user data under <code>%LOCALAPPDATA%\AlexAI</code>:</p><ul>
-      <li><strong>Groq API key:</strong> saved in <code>credentials.bin</code> after encryption with Windows Data Protection API (DPAPI), bound to your Windows user. It is never written into <code>settings.json</code>, and log formatting redacts key-shaped values.</li>
-      <li><strong>Preferences:</strong> <code>settings.json</code> stores your selected model, voice reply preference, recognition language and speech rate. It contains no credential.</li>
-      <li><strong>Technical logs:</strong> rotating files in <code>logs\alex.log</code> record startup and operational errors to help with troubleshooting. Alex does not intentionally log your conversations or microphone audio.</li>
-      <li><strong>Conversation state:</strong> recent chat turns are held in memory so follow-up questions make sense. They are not saved to a local chat database and are cleared when you start a new chat or close Alex.</li>
-    </ul></section>
-
-    <section><h2>2. When information leaves your PC</h2><ul>
-      <li><strong>AI chat — Groq:</strong> when you send an AI message, your message, recent in-memory conversation context and system prompt are sent over HTTPS from your PC to <code>api.groq.com</code>. Your API key is sent to Groq as the authorization credential. Groq's own privacy and data-retention terms apply.</li>
-      <li><strong>Microphone transcription — Google:</strong> when you press Voice, captured speech is sent by the SpeechRecognition library to Google's speech recognition service for conversion into text. Alex does not save the audio file. Google's terms apply to that processing.</li>
-      <li><strong>Local actions:</strong> opening apps/websites/paths, changing volume, window enumeration, CPU/memory display, shutdown confirmation and lock actions are processed locally. Window titles and system statistics are not added to AI requests by Alex.</li>
-      <li><strong>Spoken replies:</strong> text-to-speech uses local Windows SAPI voices through pyttsx3.</li>
-    </ul></section>
-
-    <section><h2>3. Website and installer downloads</h2><p>This static website is hosted on Vercel and the installer is distributed through GitHub Releases. We do not set advertising cookies or run website analytics scripts. Like most hosting providers, Vercel and GitHub may process standard connection data such as IP address, browser user agent, timestamps and requested URLs for security and service delivery. Their respective privacy policies govern that processing.</p><p>The interactive product preview on this site runs entirely in your browser. It does not access your microphone, API key, files or PC controls.</p></section>
-
-    <section><h2>4. Your choices and control</h2><ul>
-      <li>Use typed local commands without configuring an API key.</li>
-      <li>Turn spoken replies off or change microphone language in Settings.</li>
-      <li>Choose <strong>New chat</strong> to clear in-memory conversation context.</li>
-      <li>Choose <strong>Remove key</strong> in Settings to delete the saved DPAPI credential.</li>
-      <li>Uninstall Alex from Windows Installed apps. The uninstaller offers to delete <code>%LOCALAPPDATA%\AlexAI</code>, including your encrypted key, preferences and logs.</li>
-    </ul></section>
-
-    <section><h2>5. Security and sensitive information</h2><p>DPAPI ties your saved credential to your Windows user, but no software can guarantee absolute security. Keep Windows updated, protect your user account, and do not enter passwords, financial secrets or highly sensitive personal data into any AI chat. If a key is ever exposed in source code, a screenshot or a message, revoke it immediately in Groq Console and create a replacement.</p></section>
-
-    <section><h2>6. Children and changes</h2><p>Alex is not directed at children under 13. This policy may be updated for new releases; the date and applicable app version above will change when it is revised.</p></section>
-
-    <div class="legal-callout"><strong>Questions or a security report?</strong><p>Use the <a href="https://github.com/MeerTech0/Alex-Assistant/issues" target="_blank" rel="noopener noreferrer">Alex AI GitHub issue tracker</a>. Never include your API key, private conversation content or credentials in a public issue.</p></div>
-  </div></main>
-  <footer class="site-footer"><div class="container footer-bottom"><span>© 2026 Alex AI.</span><span><a href="/terms">Terms of use</a> · <a href="/">Back to home</a></span></div></footer><div class="toast" id="toast" role="status" aria-live="polite"></div>
-</body></html>
+<body data-page="privacy">
+  <alex-header></alex-header>
+  <main id="main-content">
+    <section class="sky page-sky" aria-labelledby="page-title"><canvas class="sound-canvas" data-sound="hero" aria-hidden="true"></canvas><div class="page-hero-copy"><span class="eyebrow on-dark"><span class="eyebrow-bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span> Privacy</span><h1 id="page-title">Privacy, without the fog.</h1><p>What stays on your PC, what leaves it, and what you control.</p></div></section>
+    <div class="legal-main"><div class="container legal-layout">
+      <aside class="legal-toc" aria-label="On this page"><strong>ON THIS PAGE</strong><a href="#local-data">Local data</a><a href="#external-data">When data leaves</a><a href="#website-data">Website &amp; downloads</a><a href="#your-choices">Your choices</a><a href="#sensitive-data">Sensitive data</a><a href="#children">Children &amp; changes</a></aside>
+      <article class="legal-article">
+        <p class="legal-updated">LAST UPDATED: DECEMBER 12, 2026 · APPLIES TO ALEX AI v1.0.0</p>
+        <p class="legal-intro">Alex is designed as a local-first Windows application. It has no Alex account system, advertising SDK, analytics script or Alex-operated chat database. Some features you choose to use connect directly to third-party providers, explained clearly below.</p>
+        <section id="local-data"><h2>1. Information stored on your PC</h2><p>Alex stores its per-user data under <code>%LOCALAPPDATA%\AlexAI</code>:</p><ul>
+          <li><strong>Groq API key:</strong> saved in <code>credentials.bin</code> after encryption with Windows Data Protection API (DPAPI), bound to your Windows user. It is never written into <code>settings.json</code>, and log formatting redacts key-shaped values.</li>
+          <li><strong>Preferences:</strong> <code>settings.json</code> stores your selected model, voice reply preference, recognition language and speech rate. It contains no credential.</li>
+          <li><strong>Technical logs:</strong> rotating files in <code>logs\alex.log</code> record startup and operational errors to help with troubleshooting. Alex does not intentionally log your conversations or microphone audio.</li>
+          <li><strong>Conversation state:</strong> recent chat turns are held in memory so follow-up questions make sense. They are not saved to a local chat database and are cleared when you start a new chat or close Alex.</li>
+        </ul></section>
+        <section id="external-data"><h2>2. When information leaves your PC</h2><ul>
+          <li><strong>AI chat — Groq:</strong> when you send an AI message, your message, recent in-memory conversation context and system prompt are sent over HTTPS from your PC to <code>api.groq.com</code>. Your API key is sent to Groq as the authorization credential. Groq's own privacy and data-retention terms apply.</li>
+          <li><strong>Microphone transcription — Google:</strong> when you press Voice, captured speech is sent by the SpeechRecognition library to Google's speech recognition service for conversion into text. Alex does not save the audio file. Google's terms apply to that processing.</li>
+          <li><strong>Local actions:</strong> opening apps, websites and paths, changing volume, window enumeration, CPU/memory display, shutdown confirmation and lock actions are processed locally. Window titles and system statistics are not added to AI requests by Alex.</li>
+          <li><strong>Spoken replies:</strong> text-to-speech uses local Windows SAPI voices through pyttsx3.</li>
+        </ul></section>
+        <section id="website-data"><h2>3. Website and installer downloads</h2><p>This static website is hosted on Vercel and the installer is distributed through GitHub Releases. We do not set advertising cookies or run website analytics scripts. Like most hosting providers, Vercel and GitHub may process standard connection data such as IP address, browser user agent, timestamps and requested URLs for security and service delivery. Their respective privacy policies govern that processing.</p><p>The interactive product previews on this site run entirely in your browser. They do not access your microphone, API key, files or PC controls.</p></section>
+        <section id="your-choices"><h2>4. Your choices and control</h2><ul><li>Use typed local commands without configuring an API key.</li><li>Turn spoken replies off or change microphone language in Settings.</li><li>Choose <strong>New chat</strong> to clear in-memory conversation context.</li><li>Choose <strong>Remove key</strong> in Settings to delete the saved DPAPI credential.</li><li>Uninstall Alex from Windows Installed apps. The uninstaller offers to delete <code>%LOCALAPPDATA%\AlexAI</code>, including your encrypted key, preferences and logs.</li></ul></section>
+        <section id="sensitive-data"><h2>5. Security and sensitive information</h2><p>DPAPI ties your saved credential to your Windows user, but no software can guarantee absolute security. Keep Windows updated, protect your user account, and do not enter passwords, financial secrets or highly sensitive personal data into any AI chat. If a key is ever exposed in source code, a screenshot or a message, revoke it immediately in Groq Console and create a replacement.</p></section>
+        <section id="children"><h2>6. Children and changes</h2><p>Alex is not directed at children under 13. This policy may be updated for new releases; the date and applicable app version above will change when it is revised.</p></section>
+        <div class="legal-callout"><strong>Questions or a security report?</strong><p>Use the <a href="https://github.com/MeerTech0/Alex-Assistant/issues" target="_blank" rel="noopener noreferrer">Alex AI GitHub issue tracker</a> or our <a href="https://github.com/MeerTech0/Alex-Assistant/blob/main/SECURITY.md" target="_blank" rel="noopener noreferrer">security policy</a>. Never include your API key, private conversation content or credentials in a public issue.</p></div>
+      </article>
+    </div></div>
+  </main>
+  <alex-footer></alex-footer>
+</body>
+</html>

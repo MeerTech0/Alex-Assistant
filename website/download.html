@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#06142d" />
+  <meta name="description" content="Download the verified Alex AI v1.0.0 Windows 10/11 x64 installer, check system requirements and verify the official SHA-256 checksum." />
+  <meta property="og:type" content="website" /><meta property="og:title" content="Download Alex AI for Windows" /><meta property="og:description" content="The verified Windows installer, checksum and source—all in one place." /><meta property="og:url" content="https://alex-command.vercel.app/download" /><meta property="og:image" content="https://alex-command.vercel.app/og-image.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="canonical" href="https://alex-command.vercel.app/download" /><link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="preload" href="/fonts/hanken-grotesk.woff2" as="font" type="font/woff2" crossorigin /><link rel="stylesheet" href="/styles.css" /><script type="module" src="/app.js"></script>
+  <title>Download Alex AI for Windows 10 &amp; 11</title>
+</head>
+<body data-page="download">
+  <alex-header></alex-header>
+  <main id="main-content">
+    <section class="sky page-sky" aria-labelledby="page-title">
+      <canvas class="sound-canvas" data-sound="hero" aria-hidden="true"></canvas>
+      <div class="page-hero-copy"><span class="eyebrow on-dark"><span class="eyebrow-bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span> Download</span><h1 id="page-title">Everything you need to put Alex on your PC.</h1><p>One verified Windows installer, the matching SHA-256 and the public source—no Python setup or admin account required.</p></div>
+    </section>
+
+    <section class="download-section" aria-label="Download options"><div class="container download-grid">
+      <article class="download-card reveal">
+        <div class="download-card-top"><span class="icon-tile"><svg class="icon"><use href="#i-shield"></use></svg></span><span class="platform-pill">VERIFY FIRST</span></div>
+        <h3>Checksum &amp; manifest</h3><p>Confirm that your downloaded installer is byte-for-byte the same file verified by Windows CI.</p>
+        <ul class="check-list"><li><svg class="icon"><use href="#i-check"></use></svg>Official SHA-256 checksum</li><li><svg class="icon"><use href="#i-check"></use></svg>Byte size and build metadata</li><li><svg class="icon"><use href="#i-check"></use></svg>Native test checklist</li></ul>
+        <a class="button button-outline" href="#release-verify">View verified checksum <svg class="icon"><use href="#i-arrow"></use></svg></a>
+      </article>
+      <article class="download-card download-card-primary reveal">
+        <div class="download-card-top"><span class="icon-tile"><svg class="icon"><use href="#i-windows"></use></svg></span><span class="platform-pill">WINDOWS 10 &amp; 11 · x64</span></div>
+        <h3>Alex for Windows</h3><p>The complete per-user desktop app, with its Python runtime and dependencies already bundled.</p>
+        <ul class="check-list"><li><svg class="icon"><use href="#i-check"></use></svg>Version <span data-release="plainVersion">1.0.0</span> · <span data-release="size">47 MB</span></li><li><svg class="icon"><use href="#i-check"></use></svg>No administrator install required</li><li><svg class="icon"><use href="#i-check"></use></svg>Optional desktop and startup shortcuts</li></ul>
+        <a class="button button-navy" data-download href="https://github.com/MeerTech0/Alex-Assistant/releases/latest/download/AlexAI-Setup.exe"><svg class="icon"><use href="#i-download"></use></svg> Download AlexAI-Setup.exe</a>
+      </article>
+      <article class="download-card reveal">
+        <div class="download-card-top"><span class="icon-tile"><svg class="icon"><use href="#i-code"></use></svg></span><span class="platform-pill">OPEN &amp; INSPECTABLE</span></div>
+        <h3>Source &amp; release notes</h3><p>Inspect the code, Windows packaging scripts, CI workflow and exact changes included in this release.</p>
+        <ul class="check-list"><li><svg class="icon"><use href="#i-check"></use></svg>Public GitHub repository</li><li><svg class="icon"><use href="#i-check"></use></svg>Native Windows CI workflow</li><li><svg class="icon"><use href="#i-check"></use></svg>PyInstaller and Inno Setup scripts</li></ul>
+        <a class="button button-outline" href="https://github.com/MeerTech0/Alex-Assistant/releases/tag/v1.0.0" target="_blank" rel="noopener noreferrer">Open v1.0.0 release <svg class="icon"><use href="#i-external"></use></svg></a>
+      </article>
+    </div></section>
+
+    <section class="section white" id="requirements" aria-labelledby="requirements-title"><div class="container">
+      <div class="section-head split reveal"><div><span class="eyebrow"><span class="eyebrow-bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span> Requirements</span><h2 id="requirements-title">What you need to run<br>Alex on Windows.</h2></div><p>The essentials are modest. Microphone, speakers and a Groq key are only needed for the features that use them.</p></div>
+      <dl class="requirements-list reveal">
+        <div class="requirement-row"><dt>Operating system</dt><dd>Windows 10 or Windows 11, 64-bit</dd></div>
+        <div class="requirement-row"><dt>Install location</dt><dd>%LOCALAPPDATA%\Programs\Alex AI · current user only</dd></div>
+        <div class="requirement-row"><dt>Recommended free space</dt><dd>250 MB for installer extraction and app files</dd></div>
+        <div class="requirement-row"><dt>Python or extra runtimes</dt><dd>Not required—bundled in AlexAI-Setup.exe</dd></div>
+        <div class="requirement-row"><dt>Voice input</dt><dd>Microphone + desktop-app mic permission + internet</dd></div>
+        <div class="requirement-row"><dt>Spoken replies</dt><dd>Working audio output and a Windows SAPI voice</dd></div>
+        <div class="requirement-row"><dt>AI chat</dt><dd>Your own valid Groq API key and internet connection</dd></div>
+      </dl>
+
+      <div class="release-verify reveal" id="release-verify">
+        <div class="release-verify-head"><h3>Verified release · <span data-release="version">v1.0.0</span></h3><span class="verified-pill"><span class="dot"></span> NATIVE WINDOWS CI PASSED</span></div>
+        <div class="release-hash"><code id="release-hash" data-release="sha256">6e278043dec736dc1467402278ad0813dd9e378fed92c74f321d59845707b808</code><button class="copy-button copy-hash" type="button" data-hash="6e278043dec736dc1467402278ad0813dd9e378fed92c74f321d59845707b808" aria-label="Copy SHA-256 checksum"><svg class="icon"><use href="#i-copy"></use></svg></button></div>
+        <div class="release-meta"><span data-release="file">AlexAI-Setup.exe</span><span data-release="bytes">49,315,504 bytes</span><span data-release="platform">Windows 10/11 64-bit</span><span>Per-user install</span></div>
+        <div class="release-links"><a class="button button-small button-outline" href="https://github.com/MeerTech0/Alex-Assistant/releases/latest/download/AlexAI-Setup.exe.sha256" target="_blank" rel="noopener noreferrer">.sha256 file <svg class="icon"><use href="#i-external"></use></svg></a><a class="button button-small button-outline" href="https://github.com/MeerTech0/Alex-Assistant/releases/latest/download/release-manifest.json" target="_blank" rel="noopener noreferrer">Release manifest <svg class="icon"><use href="#i-external"></use></svg></a><a class="button button-small button-outline" href="https://github.com/MeerTech0/Alex-Assistant/actions/runs/48966098065" target="_blank" rel="noopener noreferrer">Verified CI run <svg class="icon"><use href="#i-external"></use></svg></a></div>
+      </div>
+    </div></section>
+
+    <section class="section" aria-labelledby="download-faq-title"><div class="container download-faq-layout">
+      <div class="section-head center reveal"><span class="eyebrow"><span class="eyebrow-bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span> Before you install</span><h2 id="download-faq-title">A few things worth knowing before your first command.</h2><p>Short answers on SmartScreen, checksums, first-run setup and removal.</p></div>
+      <div class="faq-list reveal">
+        <details class="faq-item" open><summary>What should I do if SmartScreen appears?<span class="faq-plus" aria-hidden="true"></span></summary><div class="faq-answer"><p>Alex v1.0.0 is unsigned, so Windows can show “Unknown publisher.” First confirm you downloaded from this site or the official GitHub Release and that PowerShell <code>(Get-FileHash .\AlexAI-Setup.exe -Algorithm SHA256).Hash</code> matches the checksum above. Only then choose More info → Run anyway if you wish to proceed.</p></div></details>
+        <details class="faq-item"><summary>Does the installer need administrator permission?<span class="faq-plus" aria-hidden="true"></span></summary><div class="faq-answer"><p>No. Alex installs for the current Windows user under %LOCALAPPDATA%\Programs\Alex AI. It does not install for every user or require a system-level Program Files install.</p></div></details>
+        <details class="faq-item"><summary>What happens on first launch?<span class="faq-plus" aria-hidden="true"></span></summary><div class="faq-answer"><p>Settings opens so you can add and validate your own Groq API key for AI chat. You can also use typed local PC commands without a key. Allow microphone access for desktop apps in Windows Privacy settings if you plan to use Voice.</p></div></details>
+        <details class="faq-item"><summary>How do I uninstall Alex and remove my key?<span class="faq-plus" aria-hidden="true"></span></summary><div class="faq-answer"><p>Use Windows Installed apps or the included uninstaller. You can remove the saved key separately in Settings, and the uninstaller offers to delete the %LOCALAPPDATA%\AlexAI data folder containing the encrypted credential, preferences and logs.</p></div></details>
+      </div>
+    </div></section>
+  </main>
+  <alex-footer></alex-footer>
+</body>
+</html>

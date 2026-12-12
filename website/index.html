@@ -3,348 +3,218 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#0b0909" />
-  <meta name="description" content="Alex is a voice-enabled personal AI for Windows. Open apps, control your PC, switch windows and chat in Roman Urdu or English." />
-  <meta property="og:title" content="Alex AI — Your PC. On command." />
-  <meta property="og:description" content="A private, voice-enabled AI command center for Windows 10 and 11." />
+  <meta name="theme-color" content="#06142d" />
+  <meta name="description" content="Alex is a calm, voice-enabled AI command center for Windows 10 and 11. Speak or type in Roman Urdu and English to control your PC and chat with Groq AI." />
   <meta property="og:type" content="website" />
+  <meta property="og:title" content="Alex AI — Every command, simply done." />
+  <meta property="og:description" content="A private, voice-enabled AI command center for your Windows PC." />
   <meta property="og:url" content="https://alex-command.vercel.app/" />
   <meta property="og:image" content="https://alex-command.vercel.app/og-image.png" />
-  <meta property="og:image:width" content="1200" />
-  <meta property="og:image:height" content="630" />
+  <meta property="og:image:width" content="1200" /><meta property="og:image:height" content="630" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Alex AI — Your PC. On command." />
-  <meta name="twitter:description" content="A private, voice-enabled AI command center for Windows 10 and 11." />
+  <meta name="twitter:title" content="Alex AI — Every command, simply done." />
+  <meta name="twitter:description" content="Voice + text + Windows control, in Roman Urdu and English." />
   <meta name="twitter:image" content="https://alex-command.vercel.app/og-image.png" />
   <link rel="canonical" href="https://alex-command.vercel.app/" />
-  <title>Alex AI — Your PC. On command.</title>
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="preload" href="/fonts/hanken-grotesk.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/fonts/instrument-serif-italic-400.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="/styles.css" />
   <script type="module" src="/app.js"></script>
+  <title>Alex AI — Every command, simply done.</title>
 </head>
-<body>
-  <a class="skip-link" href="#main">Skip to content</a>
-  <svg class="svg-sprite" aria-hidden="true">
-    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12m0 0 5-5m-5 5-5-5M4 17v3h16v-3"/></symbol>
-    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14m-5-5 5 5-5 5"/></symbol>
-    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="11" height="11" rx="2"/><path d="M16 8V5H5v11h3"/></symbol>
-    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
-    <symbol id="i-windows" viewBox="0 0 24 24"><path d="M3 5.5 10.5 4.4v7.1H3zM12 4.1 21 3v8.5h-9zM3 13h7.5v7L3 18.9zM12 13h9v8l-9-1.2z"/></symbol>
-    <symbol id="i-mic" viewBox="0 0 24 24"><rect x="8" y="3" width="8" height="12" rx="4"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3m-4 0h8"/></symbol>
-    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 4.5 6v5.5c0 4.6 3.1 7.8 7.5 9.5 4.4-1.7 7.5-4.9 7.5-9.5V6z"/><path d="m8.5 12 2.2 2.2 4.8-5"/></symbol>
-    <symbol id="i-spark" viewBox="0 0 24 24"><path d="m12 2 2.2 7.8L22 12l-7.8 2.2L12 22l-2.2-7.8L2 12l7.8-2.2z"/></symbol>
-    <symbol id="i-terminal" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="m7 9 3 3-3 3m6 0h4"/></symbol>
-    <symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5zM3 12l9 5 9-5M3 16l9 5 9-5"/></symbol>
-  </svg>
-
-  <div class="ambient" aria-hidden="true"><div class="ambient-orb"></div><div class="ambient-grid"></div></div>
-
-  <header class="site-header" id="site-header">
-    <nav class="nav container" aria-label="Main navigation">
-      <a class="brand" href="#top" aria-label="Alex AI home">
-        <span class="brand-mark" aria-hidden="true"><span></span></span>
-        <span class="brand-word">ALEX<span>/ AI</span></span>
-      </a>
-      <button class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="nav-links" aria-label="Toggle navigation"><span></span><span></span></button>
-      <div class="nav-links" id="nav-links">
-        <a href="#capabilities">Capabilities</a>
-        <a href="#commands">Commands</a>
-        <a href="#security">Privacy</a>
-        <a href="#faq">FAQ</a>
-      </div>
-      <a class="button button-small button-ghost nav-cta js-download" href="https://github.com/MeerTech0/Alex-Assistant/releases/latest/download/AlexAI-Setup.exe">
-        <svg><use href="#i-download"/></svg><span>Download</span><span class="version-tag">v1.0</span>
-      </a>
-    </nav>
-  </header>
-
-  <main id="main">
-    <section class="hero container" id="top">
-      <div class="hero-copy reveal">
-        <div class="eyebrow"><span class="live-dot"></span> PERSONAL AI FOR WINDOWS <span class="eyebrow-sep">/</span> v1.0.0</div>
-        <h1>Your PC.<br /><em>On command.</em></h1>
-        <p class="hero-lead">Meet Alex — a voice-enabled desktop agent that opens apps, controls Windows, switches focus and thinks with you in Roman Urdu or English.</p>
-        <p class="roman-urdu">Bolo ya type karo. <span>Alex samajh jayega.</span></p>
-        <div class="hero-actions">
-          <a class="button button-primary button-large js-download" href="https://github.com/MeerTech0/Alex-Assistant/releases/latest/download/AlexAI-Setup.exe">
-            <svg><use href="#i-windows"/></svg><span>Download for Windows</span><svg class="end-icon"><use href="#i-arrow"/></svg>
-          </a>
-          <a class="button button-text" href="#commands">Explore commands <span>↘</span></a>
-        </div>
-        <div class="hero-meta" aria-label="Download details">
-          <span><svg><use href="#i-check"/></svg>Windows 10 / 11</span>
-          <span><svg><use href="#i-check"/></svg>64-bit</span>
-          <span><svg><use href="#i-check"/></svg>No admin required</span>
+<body data-page="home">
+  <alex-header></alex-header>
+  <main id="main-content">
+    <section class="home-hero" aria-labelledby="hero-title">
+      <div class="sky home-sky">
+        <canvas class="sound-canvas" data-sound="hero" aria-hidden="true"></canvas>
+        <div class="hero-copy">
+          <span class="eyebrow on-dark"><span class="eyebrow-bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span> Your voice. Your PC. Your key.</span>
+          <h1 id="hero-title">Every command,<br><em>simply</em> done.</h1>
+          <p>Alex listens, understands and gets things done on your Windows PC—in Roman Urdu and English. Open apps, control windows or just ask.</p>
+          <div class="hero-actions">
+            <a class="button button-primary" data-download href="https://github.com/MeerTech0/Alex-Assistant/releases/latest/download/AlexAI-Setup.exe"><svg class="icon" aria-hidden="true"><use href="#i-download"></use></svg> Download for Windows</a>
+            <a class="button button-glass" href="#how">See how it works <svg class="icon" aria-hidden="true"><use href="#i-arrow"></use></svg></a>
+          </div>
         </div>
       </div>
-
-      <div class="hero-visual reveal" id="demo">
-        <div class="visual-halo" aria-hidden="true"></div>
-        <div class="float-chip chip-private"><svg><use href="#i-shield"/></svg><span><strong>YOUR KEY. YOUR PC.</strong>Windows DPAPI encrypted</span></div>
-        <div class="app-window">
-          <div class="window-titlebar">
-            <div class="window-title"><span class="mini-mark"></span> Alex AI — AI Assistant</div>
-            <div class="window-controls" aria-hidden="true"><span>—</span><span>□</span><span>×</span></div>
-          </div>
-          <div class="app-header">
-            <div class="app-brand"><span>◆</span><div><strong>ALEX</strong><small>PERSONAL AI / v1.0.0</small></div></div>
-            <div class="app-status"><span class="app-online"></span> LOCAL MODE <span class="app-clock" id="app-clock">14:32:08</span><b>⚙</b></div>
-          </div>
-          <div class="app-layout">
-            <aside class="app-sidebar app-left">
-              <small class="app-section-title">SYSTEM STATUS</small>
-              <div class="app-stat"><span>CPU LOAD</span><strong>18 %</strong></div>
-              <div class="app-stat"><span>MEMORY</span><strong>42 %</strong></div>
-              <div class="app-stat model-stat"><span>MODEL</span><strong>gpt-oss-120b</strong></div>
-              <div class="app-divider"></div>
-              <small class="app-section-title">QUICK COMMANDS</small>
-              <button class="app-quick js-demo-chip" data-command="open youtube">Open YouTube</button>
-              <button class="app-quick js-demo-chip" data-command="volume 35">Set volume 35%</button>
-              <button class="app-quick js-demo-chip" data-command="help">Command guide</button>
-            </aside>
-
-            <div class="app-center">
-              <div class="core-wrap" aria-hidden="true">
-                <svg class="core-svg" viewBox="0 0 260 250">
-                  <circle class="core-orbit" cx="130" cy="119" r="102" />
-                  <circle class="core-track" cx="130" cy="119" r="76" />
-                  <circle class="core-scan" cx="130" cy="119" r="76" />
-                  <circle class="core-inner" cx="130" cy="119" r="38" />
-                  <circle class="core-glow" cx="130" cy="119" r="19" />
-                  <circle class="core-dot" cx="130" cy="119" r="9" />
-                  <circle class="core-node node-one" cx="208" cy="61" r="3.5" />
-                  <circle class="core-node node-two" cx="64" cy="165" r="3.5" />
-                  <text x="130" y="29" text-anchor="middle" class="core-caption">COGNITIVE CORE</text>
-                  <text x="130" y="180" text-anchor="middle" class="core-state" id="demo-state">IDLE</text>
-                </svg>
+      <div class="lead-out">
+        <div class="core-badge" aria-hidden="true"><span class="brand-mark"><i></i><i></i><i></i><i></i><i></i></span></div>
+        <div class="horizon-notes" aria-hidden="true"><span><i class="dot"></i> Runs on your Windows PC</span><span>Your key stays yours <i class="dot"></i></span></div>
+        <div class="command-demo" data-command-demo aria-label="Interactive Alex command preview">
+          <div class="demo-topbar">
+            <div class="demo-title"><span class="live-dot" aria-hidden="true"></span><span>Alex command session</span><span class="demo-clock" data-session-clock>00:12</span><span class="mini-wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></div>
+            <div class="demo-controls">
+              <div class="demo-tabs" role="tablist" aria-label="Command preview mode">
+                <button id="demo-tab-voice" type="button" role="tab" aria-selected="true" aria-controls="demo-panel" data-demo-tab="voice">Voice</button>
+                <button id="demo-tab-actions" type="button" role="tab" aria-selected="false" aria-controls="demo-panel" tabindex="-1" data-demo-tab="actions">PC actions</button>
+                <button id="demo-tab-ai" type="button" role="tab" aria-selected="false" aria-controls="demo-panel" tabindex="-1" data-demo-tab="ai">Ask AI</button>
               </div>
-              <div class="app-awaiting" id="demo-status">Awaiting your instruction</div>
-              <div class="app-log" id="demo-log" aria-live="polite">
-                <div class="demo-message alex-message"><b>[ALEX]</b> Hello! Main Alex hoon. Try a command below.</div>
-                <div class="demo-message user-message"><b>[YOU]</b> open youtube</div>
-                <div class="demo-message alex-message"><b>[ALEX]</b> youtube browser mein khol diya.</div>
+              <span class="local-pill"><span class="dot"></span> On your PC</span>
+            </div>
+          </div>
+          <div class="demo-body" id="demo-panel" role="tabpanel" aria-labelledby="demo-tab-voice">
+            <div class="demo-transcript">
+              <div class="demo-label"><span id="demo-context-label">Voice transcript</span><span id="demo-state-label"><span class="dot"></span>Listening locally</span></div>
+              <div id="demo-transcript-rows">
+                <div class="speech-row"><span class="avatar user">YOU</span><div><div class="speech-meta"><span>You</span><time>00:04</time></div><p>Alex, YouTube kholo aur volume 35 kar do.</p></div></div>
+                <div class="speech-row"><span class="avatar alex">AL</span><div><div class="speech-meta"><span>Alex</span><time>00:05</time></div><p>YouTube khol raha hoon. Master volume 35% par set kar diya.</p></div></div>
+                <div class="speech-row"><span class="avatar user">YOU</span><div><div class="speech-meta"><span>You</span><time>00:11</time></div><p>Shukriya. Ab VS Code par wapas le chalo.</p></div></div>
               </div>
             </div>
-
-            <aside class="app-sidebar app-right">
-              <small class="app-section-title">SESSION</small>
-              <div class="app-stat"><span>EXCHANGES</span><strong id="demo-exchanges">01</strong></div>
-              <div class="app-stat"><span>UPTIME</span><strong>00:04:19</strong></div>
-              <div class="running-title"><small class="app-section-title">RUNNING APPS</small><span>⟳</span></div>
-              <div class="running-app"><i class="app-icon chrome-icon"></i>New tab — Google Chrome</div>
-              <div class="running-app"><i class="app-icon code-icon"></i>alex-assistant — VS Code</div>
-              <div class="running-app"><i class="app-icon note-icon"></i>Untitled — Notepad</div>
-              <div class="running-app"><i class="app-icon file-icon"></i>Documents — Explorer</div>
-            </aside>
+            <div class="demo-summary">
+              <h3 id="demo-summary-title">Handled as you speak</h3>
+              <ul class="action-list" id="demo-actions"><li>YouTube opened</li><li>Master volume set to 35%</li><li>VS Code ready to focus</li></ul>
+              <div class="demo-destinations"><span>BUILT FOR YOUR WORKFLOW</span><div class="chip-row" id="demo-chips"><span class="chip">Roman Urdu</span><span class="chip">Windows actions</span><span class="chip">No key needed</span></div></div>
+            </div>
           </div>
-          <form class="app-command" id="demo-form">
-            <button type="button" class="demo-voice" id="demo-voice" title="Simulate voice input"><svg><use href="#i-mic"/></svg><span>VOICE</span></button>
-            <input id="demo-input" type="text" autocomplete="off" aria-label="Try a simulated Alex command" placeholder="Try 'volume 35' or 'help'…" />
-            <button class="demo-send" type="submit" aria-label="Run preview command">➤</button>
-          </form>
-        </div>
-        <div class="preview-caption"><span><i></i> INTERACTIVE PREVIEW</span> Simulated locally — no commands run in your browser</div>
-      </div>
-    </section>
-
-    <section class="signal-strip" aria-label="Product highlights">
-      <div class="container signal-grid">
-        <div><span>01</span><strong>SPEAK NATURALLY</strong><small>Roman Urdu + English</small></div>
-        <div><span>02</span><strong>COMMAND WINDOWS</strong><small>Apps, volume & focus</small></div>
-        <div><span>03</span><strong>THINK WITH GROQ</strong><small>Fast 120B AI model</small></div>
-        <div><span>04</span><strong>STAY IN CONTROL</strong><small>Your key, encrypted locally</small></div>
-      </div>
-    </section>
-
-    <section class="section container" id="capabilities">
-      <div class="section-heading reveal">
-        <div><span class="kicker">BUILT FOR FLOW / 01</span><h2>A command center.<br /><em>Not another chat box.</em></h2></div>
-        <p>Alex sits quietly on your desktop until you need it—then turns a sentence into action, without breaking your rhythm.</p>
-      </div>
-
-      <div class="bento-grid">
-        <article class="bento-card bento-chat reveal">
-          <div class="card-icon"><svg><use href="#i-spark"/></svg></div>
-          <span class="card-index">01 / INTELLIGENCE</span>
-          <h3>Big-model thinking.<br />Human conversation.</h3>
-          <p>Ask questions, plan your day, write, learn or brainstorm. Alex keeps the conversation concise, contextual and natural.</p>
-          <div class="chat-sample">
-            <div class="sample-user">Kal ke liye focused study plan bana do <span>YOU</span></div>
-            <div class="sample-ai"><span>◆ ALEX</span>Bilkul. 3 focused blocks rakhte hain: 90 min deep study, 45 min practice, aur 30 min revision. Pehla block sab se mushkil topic ka…</div>
-          </div>
-          <div class="model-pill"><span></span> Powered by your Groq API · openai/gpt-oss-120b</div>
-        </article>
-
-        <article class="bento-card bento-voice reveal">
-          <div class="card-icon cyan"><svg><use href="#i-mic"/></svg></div>
-          <span class="card-index">02 / VOICE</span>
-          <h3>Speak. Listen.<br />Keep moving.</h3>
-          <p>Hands-free voice input with spoken replies. Switch recognition between Urdu and English in Settings.</p>
-          <div class="waveform" aria-hidden="true">
-            <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
-          </div>
-          <div class="language-row"><span class="active">ur-PK</span><span>en-PK</span><span>en-US</span><span>hi-IN</span></div>
-        </article>
-
-        <article class="bento-card bento-control reveal">
-          <div class="card-icon"><svg><use href="#i-terminal"/></svg></div>
-          <span class="card-index">03 / PC CONTROL</span>
-          <h3>From words<br />to Windows actions.</h3>
-          <div class="volume-demo"><div><span>MASTER VOLUME</span><strong>35%</strong></div><div class="volume-track"><span></span><i></i></div></div>
-          <ul class="clean-list">
-            <li><svg><use href="#i-check"/></svg>Open apps, websites, files & folders</li>
-            <li><svg><use href="#i-check"/></svg>Set precise system volume</li>
-            <li><svg><use href="#i-check"/></svg>Lock, restart or cancel shutdown</li>
-          </ul>
-          <small class="safety-note">Destructive actions always ask first.</small>
-        </article>
-
-        <article class="bento-card bento-windows reveal">
-          <div class="card-icon cyan"><svg><use href="#i-layers"/></svg></div>
-          <span class="card-index">04 / WINDOW SWITCHER</span>
-          <h3>Every open app.<br />One click away.</h3>
-          <p>A live view of visible windows lets you jump straight back into your work.</p>
-          <div class="window-stack" aria-hidden="true">
-            <div><span class="stack-dot orange"></span><b>Google Chrome</b><small>Research — new tab</small><i>↗</i></div>
-            <div><span class="stack-dot cyan-dot"></span><b>Visual Studio Code</b><small>alex-assistant</small><i>↗</i></div>
-            <div><span class="stack-dot purple"></span><b>Notepad</b><small>Untitled</small><i>↗</i></div>
-          </div>
-        </article>
-
-        <article class="bento-card bento-privacy reveal">
-          <div class="privacy-copy">
-            <span class="card-index">05 / PRIVATE BY DESIGN</span>
-            <h3>No middleman.<br />No mystery.</h3>
-            <p>Your AI requests travel directly from your PC to Groq. Alex has no account system, no chat database and no server holding your key.</p>
-          </div>
-          <div class="key-flow" aria-label="Credential security flow">
-            <div><span>01</span><strong>Your Groq key</strong><small>Entered once</small></div><i>→</i>
-            <div class="highlight-flow"><span>02</span><strong>Windows DPAPI</strong><small>Encrypted for you</small></div><i>→</i>
-            <div><span>03</span><strong>Groq API</strong><small>Direct connection</small></div>
-          </div>
-        </article>
-      </div>
-    </section>
-
-    <section class="section commands-section" id="commands">
-      <div class="container commands-layout">
-        <div class="commands-copy reveal">
-          <span class="kicker">COMMAND LANGUAGE / 02</span>
-          <h2>Say less.<br /><em>Do more.</em></h2>
-          <p>No rigid syntax to memorize for chat—and short, predictable commands when you want instant local action.</p>
-          <div class="command-tabs" role="tablist" aria-label="Command categories">
-            <button role="tab" aria-selected="true" aria-controls="panel-apps" id="tab-apps" data-tab="apps">Apps & web</button>
-            <button role="tab" aria-selected="false" aria-controls="panel-system" id="tab-system" data-tab="system">System</button>
-            <button role="tab" aria-selected="false" aria-controls="panel-ai" id="tab-ai" data-tab="ai">Ask Alex</button>
-          </div>
-          <div class="command-tip"><span>PRO TIP</span>Type <code>help</code> inside Alex anytime to see the local command guide.</div>
-        </div>
-        <div class="terminal-card reveal">
-          <div class="terminal-top"><span><i></i><i></i><i></i></span><b>ALEX / COMMAND CHANNEL</b><small>LOCAL + AI</small></div>
-          <div class="command-panel" id="panel-apps" role="tabpanel" aria-labelledby="tab-apps" data-panel="apps">
-            <div class="command-row"><div><code>open chrome</code><span>Launch Google Chrome</span></div><button class="copy-button" data-copy="open chrome" aria-label="Copy open chrome"><svg><use href="#i-copy"/></svg></button></div>
-            <div class="command-row"><div><code>open youtube</code><span>Open YouTube in your default browser</span></div><button class="copy-button" data-copy="open youtube" aria-label="Copy open youtube"><svg><use href="#i-copy"/></svg></button></div>
-            <div class="command-row"><div><code>open C:\Users\Me\Documents</code><span>Open a file or folder path</span></div><button class="copy-button" data-copy="open C:\Users\Me\Documents" aria-label="Copy folder command"><svg><use href="#i-copy"/></svg></button></div>
-            <div class="command-row"><div><code>open github.com</code><span>Open any valid web address</span></div><button class="copy-button" data-copy="open github.com" aria-label="Copy website command"><svg><use href="#i-copy"/></svg></button></div>
-          </div>
-          <div class="command-panel" id="panel-system" role="tabpanel" aria-labelledby="tab-system" data-panel="system" hidden>
-            <div class="command-row"><div><code>volume 35</code><span>Set master volume to 35%</span></div><button class="copy-button" data-copy="volume 35" aria-label="Copy volume command"><svg><use href="#i-copy"/></svg></button></div>
-            <div class="command-row"><div><code>lock pc</code><span>Lock your Windows session</span></div><button class="copy-button" data-copy="lock pc" aria-label="Copy lock command"><svg><use href="#i-copy"/></svg></button></div>
-            <div class="command-row"><div><code>shutdown pc</code><span>Ask first, then schedule a 30s shutdown</span></div><button class="copy-button" data-copy="shutdown pc" aria-label="Copy shutdown command"><svg><use href="#i-copy"/></svg></button></div>
-            <div class="command-row"><div><code>cancel shutdown</code><span>Abort a pending shutdown or restart</span></div><button class="copy-button" data-copy="cancel shutdown" aria-label="Copy cancel command"><svg><use href="#i-copy"/></svg></button></div>
-          </div>
-          <div class="command-panel" id="panel-ai" role="tabpanel" aria-labelledby="tab-ai" data-panel="ai" hidden>
-            <div class="command-row"><div><code>Mujhe Python loops samjhao</code><span>Learn naturally in Roman Urdu</span></div><button class="copy-button" data-copy="Mujhe Python loops samjhao" aria-label="Copy Roman Urdu prompt"><svg><use href="#i-copy"/></svg></button></div>
-            <div class="command-row"><div><code>Plan a focused 4-hour work session</code><span>Turn a goal into an actionable plan</span></div><button class="copy-button" data-copy="Plan a focused 4-hour work session" aria-label="Copy planning prompt"><svg><use href="#i-copy"/></svg></button></div>
-            <div class="command-row"><div><code>Rewrite this email professionally</code><span>Draft, refine and brainstorm</span></div><button class="copy-button" data-copy="Rewrite this email professionally" aria-label="Copy writing prompt"><svg><use href="#i-copy"/></svg></button></div>
-            <div class="command-row"><div><code>clear chat</code><span>Start a fresh conversation</span></div><button class="copy-button" data-copy="clear chat" aria-label="Copy clear chat command"><svg><use href="#i-copy"/></svg></button></div>
-          </div>
-          <div class="terminal-response"><span>ALEX</span><i></i><p id="terminal-response-text">Ready when you are. Click any command to copy it.</p></div>
         </div>
       </div>
     </section>
 
-    <section class="section container" id="setup">
-      <div class="section-heading compact reveal">
-        <div><span class="kicker">ZERO FRICTION / 03</span><h2>From download to<br /><em>first command.</em></h2></div>
-        <p>One clean installer. One private key. No Python, terminal or technical setup required.</p>
-      </div>
-      <div class="steps-grid">
-        <article class="step-card reveal"><span class="step-number">01</span><div class="step-line"></div><h3>Download & install</h3><p>Run <code>AlexAI-Setup.exe</code>. Alex installs for your Windows user—no admin password needed.</p><a class="inline-link js-download" href="https://github.com/MeerTech0/Alex-Assistant/releases/latest/download/AlexAI-Setup.exe">Get the installer <span>↗</span></a></article>
-        <article class="step-card reveal"><span class="step-number">02</span><div class="step-line"></div><h3>Connect your Groq key</h3><p>Create a key in your Groq Console and paste it into Alex's first-run setup. It is encrypted with Windows DPAPI.</p><a class="inline-link" href="https://console.groq.com/keys" target="_blank" rel="noopener noreferrer">Open Groq Console <span>↗</span></a></article>
-        <article class="step-card reveal"><span class="step-number">03</span><div class="step-line"></div><h3>Take command</h3><p>Type or press <strong>Voice</strong>. Try <code>open youtube</code>, ask a question in Roman Urdu, or run <code>help</code>.</p><a class="inline-link" href="#demo">Try the preview <span>↑</span></a></article>
+    <section class="capabilities" aria-label="Alex at a glance">
+      <p class="ticker-intro">One quiet layer across the way you already use Windows</p>
+      <div class="ticker" aria-hidden="true"><div class="ticker-track">
+        <ul class="ticker-list"><li><svg class="icon"><use href="#i-mic"></use></svg>Voice + Text</li><li><svg class="icon"><use href="#i-globe"></use></svg>Roman Urdu</li><li><svg class="icon"><use href="#i-windows"></use></svg>Windows 10/11</li><li><svg class="icon"><use href="#i-spark"></use></svg>Groq AI</li><li><svg class="icon"><use href="#i-lock"></use></svg>Windows DPAPI</li><li><svg class="icon"><use href="#i-terminal"></use></svg>Local-first</li></ul>
+        <ul class="ticker-list" aria-hidden="true"><li><svg class="icon"><use href="#i-mic"></use></svg>Voice + Text</li><li><svg class="icon"><use href="#i-globe"></use></svg>Roman Urdu</li><li><svg class="icon"><use href="#i-windows"></use></svg>Windows 10/11</li><li><svg class="icon"><use href="#i-spark"></use></svg>Groq AI</li><li><svg class="icon"><use href="#i-lock"></use></svg>Windows DPAPI</li><li><svg class="icon"><use href="#i-terminal"></use></svg>Local-first</li></ul>
+      </div></div>
+      <div class="container"><div class="capability-grid reveal">
+        <div class="capability"><span class="icon-tile"><svg class="icon"><use href="#i-mic"></use></svg></span><div><h3>Speak naturally</h3><p>Roman Urdu or English, voice or keyboard.</p></div></div>
+        <div class="capability"><span class="icon-tile"><svg class="icon"><use href="#i-windows"></use></svg></span><div><h3>Real PC actions</h3><p>Apps, URLs, folders, volume and windows.</p></div></div>
+        <div class="capability"><span class="icon-tile"><svg class="icon"><use href="#i-spark"></use></svg></span><div><h3>Big-model answers</h3><p>Groq chat with openai/gpt-oss-120b.</p></div></div>
+        <div class="capability"><span class="icon-tile"><svg class="icon"><use href="#i-terminal"></use></svg></span><div><h3>Local intents first</h3><p>Known commands skip the AI request.</p></div></div>
+        <div class="capability"><span class="icon-tile"><svg class="icon"><use href="#i-key"></use></svg></span><div><h3>Your own API key</h3><p>Encrypted for your Windows user with DPAPI.</p></div></div>
+        <div class="capability"><span class="icon-tile"><svg class="icon"><use href="#i-monitor"></use></svg></span><div><h3>Everything included</h3><p>One installer, with Python bundled inside.</p></div></div>
+      </div></div>
+    </section>
+
+    <section class="section" aria-labelledby="numbers-title">
+      <div class="container">
+        <div class="section-head center reveal"><span class="eyebrow"><span class="eyebrow-bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span> At a glance</span><h2 id="numbers-title">One calm command center.<br>Your whole PC within reach.</h2><p>Alex routes simple PC work locally and saves AI for the questions that actually need it.</p></div>
+        <div class="metrics reveal">
+          <div class="metric"><strong>2</strong><span>ways to command:<br>voice and text</span></div>
+          <div class="metric"><strong>0</strong><span>embedded or shared<br>developer API keys</span></div>
+          <div class="metric"><strong>5 min</strong><span>from download to<br>your first command</span></div>
+        </div>
+        <div class="voice-flow reveal" aria-label="Voice, text and app commands flow through Alex into Windows actions">
+          <span class="flow-label">Many inputs in, one clear action out</span>
+          <svg class="flow-svg" viewBox="0 0 1136 400" preserveAspectRatio="none" aria-hidden="true">
+            <defs><linearGradient id="flowGradient" x1="0" x2="1"><stop offset="0" stop-color="#5f8fc9" stop-opacity=".25"/><stop offset=".55" stop-color="#8dd8ff"/><stop offset="1" stop-color="#5c9ceb" stop-opacity=".4"/></linearGradient></defs>
+            <path class="flow-path" d="M70 107 C240 107 320 200 505 200"/><path class="flow-stream" d="M70 107 C240 107 320 200 505 200"/>
+            <path class="flow-path" d="M70 170 C250 170 340 200 505 200"/><path class="flow-stream" d="M70 170 C250 170 340 200 505 200"/>
+            <path class="flow-path" d="M70 233 C250 233 340 200 505 200"/><path class="flow-stream" d="M70 233 C250 233 340 200 505 200"/>
+            <path class="flow-path" d="M70 296 C240 296 320 200 505 200"/><path class="flow-stream" d="M70 296 C240 296 320 200 505 200"/>
+            <path class="flow-path" d="M70 359 C220 359 300 200 505 200"/><path class="flow-stream" d="M70 359 C220 359 300 200 505 200"/>
+            <path class="flow-path" d="M538 200 C650 165 720 235 832 200"/><path class="flow-stream" d="M538 200 C650 165 720 235 832 200"/>
+          </svg>
+          <div class="flow-inputs" aria-hidden="true"><span class="flow-node">VOX</span><span class="flow-node">KEY</span><span class="flow-node">APP</span><span class="flow-node">WIN</span><span class="flow-node">AI</span></div>
+          <div class="flow-core" aria-hidden="true"><span class="brand-mark"><i></i><i></i><i></i><i></i><i></i></span></div>
+          <div class="flow-output"><h3><span class="dot"></span>Ready on Windows</h3><div class="flow-line">YouTube opened</div><div class="flow-line">Volume set to 35%</div><div class="flow-line">VS Code in focus</div><div class="flow-line">AI answer prepared</div></div>
+        </div>
       </div>
     </section>
 
-    <section class="section security-section" id="security">
-      <div class="container security-layout">
-        <div class="security-visual reveal" aria-hidden="true">
-          <div class="security-rings"><span></span><span></span><span></span><div class="shield-core"><svg><use href="#i-shield"/></svg><b>DPAPI</b><small>USER-BOUND</small></div></div>
-          <div class="security-label label-top"><i></i> NO ALEX CLOUD</div>
-          <div class="security-label label-bottom"><i></i> LOCAL CREDENTIAL VAULT</div>
+    <section class="section" id="commands" aria-labelledby="commands-title">
+      <div class="container">
+        <div class="split-head reveal"><div><span class="eyebrow"><span class="eyebrow-bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span> The product</span><h2 id="commands-title">Stay in your flow.<br>Alex handles the clicks.</h2><p>Three simple layers work together, without turning your desktop into another complicated dashboard.</p></div><p>Start with <strong>“open youtube”</strong>, <strong>“volume 35”</strong>, <strong>“notepad kholo”</strong> or just type <strong>“help”</strong> inside Alex.</p></div>
+        <div class="product-grid">
+          <article class="product-card reveal">
+            <div class="product-visual"><div class="mini-window"><div class="mini-window-head"><span class="mini-badge">VOICE + TEXT</span><span class="mini-muted">on your device</span></div><div class="voice-listen"><div><div class="mic-orb"><svg class="icon icon-lg"><use href="#i-mic"></use></svg></div><strong>“Volume thora kam karo”</strong><small>Roman Urdu recognized</small></div></div></div></div>
+            <h3>Speak. Alex listens.</h3><p>Use your microphone or type naturally in Roman Urdu and English. No rigid command syntax to memorize.</p>
+          </article>
+          <article class="product-card reveal">
+            <div class="product-visual"><div class="mini-window"><div class="mini-window-head"><span class="mini-badge">LOCAL FIRST</span><span class="mini-muted">0 AI requests</span></div><div class="command-lines"><div class="command-line"><small>OPEN APP</small><strong>YouTube opened in browser</strong></div><div class="command-line"><small>MASTER VOLUME</small><strong>Set to 35%</strong><div class="volume-track"><i></i></div></div><div class="command-line"><small>WINDOW FOCUS</small><strong>VS Code brought forward</strong></div></div></div></div>
+            <h3>Words become actions.</h3><p>Open known apps, safe URLs and paths, change master volume or bring a running window into focus.</p>
+          </article>
+          <article class="product-card reveal">
+            <div class="product-visual ai-visual"><div class="ai-head">Ask Alex anything ↗</div><div class="ai-chat"><div class="ai-prompt">Client email ko short aur polite bana do.</div><div class="ai-answer"><strong>Bilkul. Yeh raha concise version:</strong><br>“Assalam-o-alaikum, just following up on...”<div class="typing-dots"><i></i><i></i><i></i></div></div><span class="mini-muted">openai/gpt-oss-120b · your key</span></div></div>
+            <h3>Ask beyond commands.</h3><p>When a request is not a PC action, Groq AI steps in with bounded conversational context.</p>
+          </article>
         </div>
-        <div class="security-copy reveal">
-          <span class="kicker">TRUST IS A FEATURE / 04</span>
-          <h2>Your key is yours.<br /><em>Period.</em></h2>
-          <p class="security-lead">Alex was rebuilt for distribution with privacy and safety at the foundation—not added as an afterthought.</p>
-          <div class="security-points">
-            <div><svg><use href="#i-check"/></svg><span><strong>Windows-native encryption</strong>Your Groq key is protected with DPAPI and can only be decrypted by your Windows user.</span></div>
-            <div><svg><use href="#i-check"/></svg><span><strong>No bundled secrets</strong>The installer contains no developer API key, and keys never appear in settings JSON or logs.</span></div>
-            <div><svg><use href="#i-check"/></svg><span><strong>Transparent connections</strong>AI chat goes to Groq; speech-to-text uses Google Speech Recognition. Spoken replies use local Windows SAPI.</span></div>
-            <div><svg><use href="#i-check"/></svg><span><strong>Confirmation before power actions</strong>Shutdown and restart never run silently. A 30-second window lets you cancel.</span></div>
+      </div>
+    </section>
+
+    <section class="section" id="how" aria-labelledby="how-title">
+      <div class="container">
+        <div class="section-head split reveal"><div><span class="eyebrow"><span class="eyebrow-bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span> How it works</span><h2 id="how-title">From first install to your<br>first command in four steps.</h2></div><p>No Python setup, no admin install and no shared account. Download once, then make Alex yours.</p></div>
+        <ol class="steps-line reveal">
+          <li class="step"><span class="step-number">01</span><h3>Install once</h3><p>Run the per-user Windows installer. Desktop and startup shortcuts are optional.</p></li>
+          <li class="step"><span class="step-number">02</span><h3>Make it yours</h3><p>Add your own Groq key for AI chat—or skip it and use typed local commands.</p></li>
+          <li class="step"><span class="step-number">03</span><h3>Say or type</h3><p>Press Voice or use the command bar in Roman Urdu or English.</p></li>
+          <li class="step"><span class="step-number">04</span><h3>Let Alex route it</h3><p>PC intents run locally; everything else goes directly to Groq when configured.</p></li>
+        </ol>
+        <div class="difference-box reveal"><h3 class="difference-title">What makes Alex different</h3><div class="difference-grid">
+          <div class="difference-item"><span class="icon-tile"><svg class="icon"><use href="#i-terminal"></use></svg></span><div><strong>Local intents before AI</strong><span>Save latency and API usage on known PC actions.</span></div></div>
+          <div class="difference-item"><span class="icon-tile"><svg class="icon"><use href="#i-power"></use></svg></span><div><strong>Power actions ask first</strong><span>Restart and shutdown include a 30-second cancel window.</span></div></div>
+          <div class="difference-item"><span class="icon-tile"><svg class="icon"><use href="#i-layers"></use></svg></span><div><strong>No Python install needed</strong><span>The runtime and dependencies travel inside the installer.</span></div></div>
+          <div class="difference-item"><span class="icon-tile"><svg class="icon"><use href="#i-cpu"></use></svg></span><div><strong>Diagnostics built in</strong><span>Runtime and GUI smoke checks help catch setup problems.</span></div></div>
+        </div></div>
+      </div>
+    </section>
+
+    <section class="section privacy-section" aria-label="Privacy architecture">
+      <div class="container"><div class="dark-card reveal">
+        <div class="dark-card-head"><span class="eyebrow on-light-solid"><span class="eyebrow-bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span> Private by architecture</span><h2>Your key is yours.<br>Your PC stays yours.</h2><p>There is no Alex chat server sitting between you and your tools. Credentials stay encrypted on Windows, and AI requests go straight from your PC to Groq.</p></div>
+        <div class="dark-feature-grid">
+          <div class="dark-feature"><svg class="icon"><use href="#i-lock"></use></svg><h3>Windows DPAPI encryption</h3><p>Your saved Groq key is bound to your Windows user and kept out of settings.json.</p></div>
+          <div class="dark-feature"><svg class="icon"><use href="#i-shield"></use></svg><h3>No arbitrary shell evaluation</h3><p>Deterministic intents, validated URLs and explicit confirmations reduce risky actions.</p></div>
+          <div class="dark-feature"><svg class="icon"><use href="#i-refresh"></use></svg><h3>Bounded, temporary context</h3><p>Recent chat lives in memory, not an Alex database. Start a new chat to clear it.</p></div>
+        </div>
+      </div></div>
+    </section>
+
+    <section class="section" aria-labelledby="roles-title">
+      <div class="container" data-roles>
+        <div class="section-head split reveal"><div><span class="eyebrow"><span class="eyebrow-bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span> Built for real PC days</span><h2 id="roles-title">From deep work to daily<br>routines, it fits.</h2></div><p>Alex adapts to the way you use your computer—without asking you to learn a new one.</p></div>
+        <div class="roles-layout reveal">
+          <div class="role-tabs" role="tablist" aria-label="Alex use cases">
+            <button class="role-tab" type="button" role="tab" aria-selected="true" data-role="work">Work <span>01</span></button>
+            <button class="role-tab" type="button" role="tab" aria-selected="false" tabindex="-1" data-role="study">Study <span>02</span></button>
+            <button class="role-tab" type="button" role="tab" aria-selected="false" tabindex="-1" data-role="create">Create <span>03</span></button>
+            <button class="role-tab" type="button" role="tab" aria-selected="false" tabindex="-1" data-role="focus">Focus <span>04</span></button>
+            <button class="role-tab" type="button" role="tab" aria-selected="false" tabindex="-1" data-role="everyday">Everyday <span>05</span></button>
           </div>
-          <a class="inline-link" href="/privacy">Read the plain-English privacy policy <span>↗</span></a>
+          <div class="role-panel" role="tabpanel" aria-live="polite">
+            <div><span class="role-kicker" id="role-kicker">Alex for work</span><h3 id="role-title">Move between apps and answers without losing your train of thought.</h3><ul class="check-list" id="role-bullets"><li><svg class="icon"><use href="#i-check"></use></svg><span>Focus the right window without Alt-Tab hunting</span></li><li><svg class="icon"><use href="#i-check"></use></svg><span>Draft follow-ups and summaries with your Groq key</span></li><li><svg class="icon"><use href="#i-check"></use></svg><span>Open your daily tools with one short command</span></li></ul></div>
+            <div class="role-demo"><div class="role-demo-card"><div class="role-demo-label"><span>COMMAND PREVIEW</span><span class="dot"></span></div><div class="role-quote" id="role-command">“VS Code kholo aur kal ke sprint ke 3 points likho.”</div><div class="role-result"><small>ALEX HANDLES IT</small><strong id="role-result">VS Code focused · 3 concise sprint points ready</strong></div></div></div>
+          </div>
         </div>
       </div>
     </section>
 
-    <section class="section container" id="download">
-      <div class="download-card reveal">
-        <div class="download-glow" aria-hidden="true"></div>
-        <div class="download-copy">
-          <span class="kicker">ALEX AI / WINDOWS RELEASE</span>
-          <h2>Ready to take<br /><em>command?</em></h2>
-          <p>Free desktop app. Bring your own Groq key for AI chat; typed local commands work without one.</p>
-          <a class="button button-primary button-large js-download" href="https://github.com/MeerTech0/Alex-Assistant/releases/latest/download/AlexAI-Setup.exe"><svg><use href="#i-download"/></svg><span>Download Alex for Windows</span></a>
-          <small class="download-sub"><span data-release="version">v1.0.0</span> · <span data-release="size">47 MB</span> · 64-bit installer</small>
-          <a class="release-link" href="https://github.com/MeerTech0/Alex-Assistant/releases/latest" target="_blank" rel="noopener noreferrer">Release notes & previous versions ↗</a>
-        </div>
-        <div class="release-panel">
-          <div class="release-head"><span><i></i> VERIFIED RELEASE</span><b>1.0.0</b></div>
-          <dl>
-            <div><dt>Platform</dt><dd>Windows 10 / 11</dd></div>
-            <div><dt>Architecture</dt><dd>x64</dd></div>
-            <div><dt>Install mode</dt><dd>Per-user</dd></div>
-            <div><dt>Package</dt><dd data-release="file">AlexAI-Setup.exe</dd></div>
-          </dl>
-          <div class="hash-box"><span>SHA-256 CHECKSUM</span><code id="release-hash" data-release="sha256">Verified with published release</code><button class="copy-button" id="copy-hash" aria-label="Copy SHA-256 checksum"><svg><use href="#i-copy"/></svg></button></div>
-          <div class="verified-checks"><span>✓ Unit tests</span><span>✓ Runtime</span><span>✓ GUI launch</span><span>✓ Install</span><span>✓ Uninstall</span></div>
+    <section class="section" aria-labelledby="compare-title">
+      <div class="container">
+        <div class="section-head center reveal"><span class="eyebrow"><span class="eyebrow-bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span> Why a command layer</span><h2 id="compare-title">The action you want,<br>without the menu maze.</h2><p>Windows already has the tools. Alex simply saves you the clicking, searching and switching between them.</p></div>
+        <div class="compare-wrap reveal">
+          <div class="compare-frame">
+            <div class="compare-side compare-alex"><div class="compare-window-bar"><span class="window-title"><span class="window-dots"><i></i><i></i><i></i></span> Alex · one calm command</span><span>1 command</span></div><div class="alex-command-scene"><div><div class="command-bubble">“YouTube kholo aur volume 35 karo.”</div><div class="command-done"><span class="dot"></span> Done · YouTube open, volume 35%</div></div></div></div>
+            <div class="compare-side compare-manual"><div class="compare-window-bar"><span class="window-title"><span class="window-dots"><i></i><i></i><i></i></span> Manual Windows routine</span><span>step by step</span></div><div class="manual-grid"><div class="manual-tile"><svg class="icon"><use href="#i-search"></use></svg><br>Search the Start menu</div><div class="manual-tile"><svg class="icon"><use href="#i-globe"></use></svg><br>Find the right browser tab</div><div class="manual-tile"><svg class="icon"><use href="#i-volume"></use></svg><br>Open the volume mixer</div><div class="manual-tile"><svg class="icon"><use href="#i-windows"></use></svg><br>Switch back to your work</div></div><span class="manual-note">Several clicks later…</span></div>
+            <div class="compare-divider" aria-hidden="true"><span class="compare-handle"><svg class="icon"><use href="#i-pause"></use></svg></span></div>
+            <input class="compare-range" type="range" min="12" max="88" value="50" aria-label="Drag to compare the manual Windows routine with Alex" />
+          </div>
+          <div class="compare-lists">
+            <div class="compare-list-card"><h3><span class="dot"></span> Without a command layer</h3><ul><li><svg class="icon"><use href="#i-x"></use></svg>Search through menus for every small action</li><li><svg class="icon"><use href="#i-x"></use></svg>Break focus to adjust volume or find a window</li><li><svg class="icon"><use href="#i-x"></use></svg>Repeat the same launch routine every morning</li><li><svg class="icon"><use href="#i-x"></use></svg>Switch context before you can ask a quick question</li></ul></div>
+            <div class="compare-list-card alex-list"><h3><span class="dot"></span> With Alex</h3><ul><li><svg class="icon"><use href="#i-check"></use></svg>Say or type what you want in natural language</li><li><svg class="icon"><use href="#i-check"></use></svg>Known PC commands resolve locally</li><li><svg class="icon"><use href="#i-check"></use></svg>AI is used only when the request needs it</li><li><svg class="icon"><use href="#i-check"></use></svg>Power actions always ask before proceeding</li><li><svg class="icon"><use href="#i-check"></use></svg>Less clicking, more doing.</li></ul></div>
+          </div>
         </div>
       </div>
     </section>
 
-    <section class="section container faq-section" id="faq">
-      <div class="faq-heading reveal"><span class="kicker">GOOD TO KNOW / 05</span><h2>Questions,<br /><em>answered.</em></h2><p>Still stuck? Open an issue on the release repository and include a diagnostics report—never your API key.</p></div>
+    <section class="principle" aria-label="The Alex principle"><div class="container reveal"><div class="quote-mark" aria-hidden="true">”</div><blockquote>“Aapki awaaz, aapka PC, aapki API key. Alex is designed to work beside you—not sit between you and your data.”</blockquote><div class="principle-by"><span class="icon-tile"><svg class="icon"><use href="#i-shield"></use></svg></span><div><strong>THE ALEX PRINCIPLE</strong><span>Private by design. Local whenever possible.</span></div></div></div></section>
+
+    <section class="section" id="faq" aria-labelledby="faq-title"><div class="container faq-layout">
+      <div class="faq-heading reveal"><span class="eyebrow"><span class="eyebrow-bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span> FAQ</span><h2 id="faq-title">Questions people<br>ask first.</h2><p>Straight answers about API keys, offline commands, voice and Windows installation.</p></div>
       <div class="faq-list reveal">
-        <details open><summary>Is Alex AI free to use?<span>+</span></summary><p>The Alex desktop app and installer are free. AI chat uses your own Groq API account, so provider usage limits and any applicable charges belong to your Groq plan. Typed local PC commands do not use the API.</p></details>
-        <details><summary>Why do I need my own Groq API key?<span>+</span></summary><p>Bring-your-own-key keeps you in control of usage and prevents a shared developer key from being extracted from the installer. Create a key in Groq Console, then paste it into Alex Settings. Never share your key publicly.</p></details>
-        <details><summary>Does Alex work offline?<span>+</span></summary><p>Typed local actions—opening installed apps/paths, changing volume and power controls—work locally. AI chat needs internet access to Groq, and microphone transcription uses Google Speech Recognition. Text-to-speech uses Windows' local voices.</p></details>
-        <details><summary>Windows SmartScreen shows “Unknown publisher.” What should I do?<span>+</span></summary><p>This release is not Authenticode-signed with a paid public code-signing certificate, so Windows may warn you. Only run the file downloaded from the official link on this page. Check its SHA-256 against the published checksum, then choose <strong>More info → Run anyway</strong> if they match. Never bypass SmartScreen for a copy from another source.</p></details>
-        <details><summary>Why can't Alex hear me or speak?<span>+</span></summary><p>Check Windows Settings → Privacy & security → Microphone, and allow desktop apps to access your microphone. Confirm your input/output devices are active. AI replies can still be read in the activity log if speech output is unavailable.</p></details>
-        <details><summary>How do updates and uninstall work?<span>+</span></summary><p>Download the latest installer from this page and run it over your existing installation; your encrypted key and settings stay in your user profile. Uninstall from Windows Settings → Apps → Installed apps. The uninstaller asks whether you also want to remove saved settings and credentials.</p></details>
+        <details class="faq-item" open><summary>Is Alex free to use?<span class="faq-plus" aria-hidden="true"></span></summary><div class="faq-answer"><p>The Alex app and installer are free to download. AI chat uses your own Groq API key, so your Groq usage and any provider charges stay under your own account and terms. Typed local PC commands do not need a key.</p></div></details>
+        <details class="faq-item"><summary>Why do I need my own Groq API key?<span class="faq-plus" aria-hidden="true"></span></summary><div class="faq-answer"><p>BYOK keeps your AI account and usage in your control. Alex does not resell AI credits or route chat through a developer-owned backend. Your key is encrypted with Windows DPAPI and sent only to Groq as the authorization credential.</p></div></details>
+        <details class="faq-item"><summary>Does Alex work without internet?<span class="faq-plus" aria-hidden="true"></span></summary><div class="faq-answer"><p>Typed local actions—such as opening known apps, focusing windows, changing volume and confirmed power actions—work locally. AI chat and Google microphone transcription need internet. Spoken replies use local Windows SAPI voices.</p></div></details>
+        <details class="faq-item"><summary>Why does Windows SmartScreen show “Unknown publisher”?<span class="faq-plus" aria-hidden="true"></span></summary><div class="faq-answer"><p>Version 1.0.0 is not Authenticode code-signed. Only download from this website or the linked GitHub Release, compare the published SHA-256, and inspect the prompt before choosing to continue. Never bypass warnings for copies from unknown sources.</p></div></details>
+        <details class="faq-item"><summary>Can Alex shut down or restart my PC by itself?<span class="faq-plus" aria-hidden="true"></span></summary><div class="faq-answer"><p>Not silently. Shutdown and restart require an explicit confirmation and provide a 30-second cancellation window. Locking Windows is separate, and Alex does not run arbitrary shell commands supplied by the model.</p></div></details>
+        <details class="faq-item"><summary>What do I need for voice input and spoken replies?<span class="faq-plus" aria-hidden="true"></span></summary><div class="faq-answer"><p>A working microphone allowed for desktop apps in Windows Privacy settings, plus internet for speech-to-text. Spoken replies need a working audio output device and an installed Windows SAPI voice. Hardware behaviour can vary by PC, so test both after installation.</p></div></details>
       </div>
-    </section>
+    </div></section>
   </main>
-
-  <footer class="site-footer">
-    <div class="container footer-top">
-      <div><a class="brand" href="#top"><span class="brand-mark" aria-hidden="true"><span></span></span><span class="brand-word">ALEX<span>/ AI</span></span></a><p>Your personal AI command center for Windows.<br />Bolo ya type karo. Alex samajh jayega.</p></div>
-      <div class="footer-links"><div><strong>PRODUCT</strong><a href="#capabilities">Capabilities</a><a href="#commands">Commands</a><a href="#download">Download</a></div><div><strong>RESOURCES</strong><a href="#setup">Setup guide</a><a href="#faq">FAQ</a><a href="https://github.com/MeerTech0/Alex-Assistant/releases" target="_blank" rel="noopener noreferrer">Releases ↗</a></div><div><strong>LEGAL</strong><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="#security">Security</a></div></div>
-    </div>
-    <div class="container footer-bottom"><span>© 2026 Alex AI. Built for Windows.</span><span><i></i> LOCAL FIRST · USER CONTROLLED</span></div>
-  </footer>
-
-  <div class="toast" id="toast" role="status" aria-live="polite"></div>
-  <a class="mobile-download button button-primary js-download" href="https://github.com/MeerTech0/Alex-Assistant/releases/latest/download/AlexAI-Setup.exe"><svg><use href="#i-download"/></svg>Download for Windows</a>
+  <alex-footer></alex-footer>
 </body>
 </html>
