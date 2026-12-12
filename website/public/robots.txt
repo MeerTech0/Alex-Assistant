@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://alex-command.vercel.app/sitemap.xml
+Sitemap: https://alex-pc.vercel.app/sitemap.xml

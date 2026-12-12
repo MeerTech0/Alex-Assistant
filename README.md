@@ -2,7 +2,7 @@
 
 A production-packaged, voice-enabled personal desktop assistant for **Windows 10/11 x64**, plus its premium Vercel download website.
 
-- **Official website:** https://alex-command.vercel.app
+- **Official website:** https://alex-pc.vercel.app
 - **Windows installer:** https://github.com/MeerTech0/Alex-Assistant/releases/latest/download/AlexAI-Setup.exe
 - **Release notes and checksums:** https://github.com/MeerTech0/Alex-Assistant/releases/tag/v1.0.0
 
@@ -123,6 +123,8 @@ npm run build
 ```
 
 `website/public/release.json` controls the download URL, file size and SHA-256 displayed on the site. `vercel.json` adds clean URLs, immutable asset caching and strict CSP/security headers. `robots.txt`, `sitemap.xml` and a matching 1200×630 social card are included for production SEO/sharing.
+
+The primary production origin is `https://alex-pc.vercel.app`. The former `alex-command.vercel.app` hostname permanently redirects to the matching short-URL path so website links embedded in released v1.0.0 installers continue to work.
 
 ## Security note for the project owner
 
