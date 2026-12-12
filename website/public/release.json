@@ -2,8 +2,18 @@
   "version": "1.0.0",
   "file": "AlexAI-Setup.exe",
   "url": "https://github.com/MeerTech0/Alex-Assistant/releases/latest/download/AlexAI-Setup.exe",
-  "sizeMB": 47.0,
-  "sha256": "",
+  "sizeBytes": 49315504,
+  "sizeMB": 47,
+  "sha256": "6e278043dec736dc1467402278ad0813dd9e378fed92c74f321d59845707b808",
   "platform": "Windows 10/11 64-bit",
-  "tested": true
+  "installMode": "Per-user (no administrator required)",
+  "tested": true,
+  "checks": [
+    "unit-tests",
+    "runtime-smoke",
+    "gui-smoke",
+    "silent-install",
+    "silent-uninstall"
+  ],
+  "builtAtUtc": "2026-12-12T11:01:55Z"
 }

@@ -2,6 +2,10 @@
 
 A production-packaged, voice-enabled personal desktop assistant for **Windows 10/11 x64**, plus its premium Vercel download website.
 
+- **Official website:** https://alex-command.vercel.app
+- **Windows installer:** https://github.com/MeerTech0/Alex-Assistant/releases/latest/download/AlexAI-Setup.exe
+- **Release notes and checksums:** https://github.com/MeerTech0/Alex-Assistant/releases/tag/v1.0.0
+
 ## What the original project does
 
 The uploaded project is a CustomTkinter desktop app with five concerns:

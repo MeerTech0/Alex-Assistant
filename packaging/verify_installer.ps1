@@ -75,7 +75,9 @@ try {
         builtAtUtc = (Get-Date).ToUniversalTime().ToString("yyyy-MM-ddTHH:mm:ssZ")
     }
     $manifest | ConvertTo-Json -Depth 4 | Set-Content (Join-Path $release "release-manifest.json") -Encoding utf8
-    Copy-Item (Join-Path $release "release-manifest.json") (Join-Path $root "website\release.json") -Force
+    $websiteReleaseDir = Join-Path $root "website\public"
+    New-Item -ItemType Directory -Force -Path $websiteReleaseDir | Out-Null
+    Copy-Item (Join-Path $release "release-manifest.json") (Join-Path $websiteReleaseDir "release.json") -Force
     Write-Host "VERIFIED: $installer"
     Write-Host "SHA-256: $hash"
 }
