@@ -1,0 +1,31 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.mypy_cache/
+
+# Packaging
+build/
+dist/
+out/
+release/
+*.spec.bak
+
+# Local credentials and environment
+.env
+.env.*
+!.env.example
+*.pfx
+*.p12
+
+# Website / deployment
+node_modules/
+.vercel/
+*.log
+
+# OS / editors
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
